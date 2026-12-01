@@ -33,11 +33,6 @@ public class PacmanGameApplication implements IGameLogic {
 				player = (PacmanPlayer)obj;
 				break;
 			}
-		// Objects are drawn in list order - move the player to the end so it is drawn on top
-		if (player != null) {
-			objects.remove(player);
-			objects.add(player);
-		}
 	}
 	
 	public void handleInput(EInputType input) {

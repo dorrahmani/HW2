@@ -9,8 +9,6 @@ import il.ac.tau.cs.software1.math.Vector2;
 public class PacmanPlayer extends PacmanGameObject {
 		
 	protected int score = 0;
-
-	private static final float WEIGHT_EPSILON = 1e-4f;
 	
 	private InventoryComponent inventoryComponent = new InventoryComponent();
 	
@@ -45,15 +43,10 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			Collectible collectible = (Collectible) other;
-			if (bonus.isCollected()) {
-				return; // already in the inventory - never count it twice
-			}
 
 			float currentWeight = inventoryComponent.getInventory().getTotalWeight();
-			// small tolerance so float rounding (e.g. 10 x 0.1 vs 1.0) does not reject a legal item
-			if (currentWeight + collectible.getWeight() <= inventoryComponent.getMaxWeight() + WEIGHT_EPSILON) {
+			if (currentWeight + collectible.getWeight() <= inventoryComponent.getMaxWeight()) {
 				bonus.getTransformComponent().position = inventoryComponent.getInventoryPosition().copy();
-				bonus.markCollected();
 				inventoryComponent.getInventory().collect(collectible);
 				addScore(bonus.bonusScore);
 			}

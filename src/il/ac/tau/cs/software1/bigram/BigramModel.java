@@ -83,9 +83,9 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        String [] temp = new String[MAX_VOCABULARY_SIZE];
+        String[] temp = new String[MAX_VOCABULARY_SIZE];
         int count = 0;
-        
+
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -127,7 +127,7 @@ public class BigramModel {
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
         int[][] result = new int[vocabulary.length][vocabulary.length];
-        
+
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -235,7 +235,6 @@ public class BigramModel {
         }
         return true;
     }
-    
 
     ///////////////////////////////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
