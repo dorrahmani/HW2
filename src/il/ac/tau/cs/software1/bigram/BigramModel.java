@@ -132,15 +132,15 @@ public class BigramModel {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] tokens = line.split("\\s+");
-                for (int i = 0; i < tokens.length - 1; i++) {
-                    String word1 = normalizeWord(tokens[i]);
-                    String word2 = normalizeWord(tokens[i + 1]);
-                    if (word1 != null && word2 != null) {
-                        int index1 = findIndex(vocabulary, word1);
-                        int index2 = findIndex(vocabulary, word2);
-                        if (index1 != ELEMENT_NOT_FOUND && index2 != ELEMENT_NOT_FOUND) {
-                            result[index1][index2]++;
-                        }
+                // The vocabulary index of each token, or ELEMENT_NOT_FOUND
+                // (findIndex also returns it for an illegal token, whose normalized form is null)
+                int[] indices = new int[tokens.length];
+                for (int i = 0; i < tokens.length; i++) {
+                    indices[i] = findIndex(vocabulary, normalizeWord(tokens[i]));
+                }
+                for (int i = 0; i < indices.length - 1; i++) {
+                    if (indices[i] != ELEMENT_NOT_FOUND && indices[i + 1] != ELEMENT_NOT_FOUND) {
+                        result[indices[i]][indices[i + 1]]++;
                     }
                 }
             }
